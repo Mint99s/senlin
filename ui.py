@@ -1,5 +1,42 @@
 import pygame
+import sys
 from config import *
+
+def get_font(size):
+    chinese_fonts = [
+        "simhei",
+        "microsoftyahei",
+        "msyh",
+        "simsun",
+        "simkai",
+        "fangsong",
+    ]
+    
+    for font_name in chinese_fonts:
+        try:
+            font = pygame.font.SysFont(font_name, size)
+            test_surface = font.render("测试", True, WHITE)
+            return font
+        except:
+            continue
+    
+    try:
+        if sys.platform == 'win32':
+            font_paths = [
+                "C:\\Windows\\Fonts\\simhei.ttf",
+                "C:\\Windows\\Fonts\\msyh.ttc",
+                "C:\\Windows\\Fonts\\simsun.ttc",
+            ]
+            for font_path in font_paths:
+                try:
+                    font = pygame.font.Font(font_path, size)
+                    return font
+                except:
+                    continue
+    except:
+        pass
+    
+    return pygame.font.Font(None, size)
 
 class Button:
     def __init__(self, x, y, width, height, text, color, hover_color, text_color=WHITE):
@@ -12,7 +49,7 @@ class Button:
         self.hover_color = hover_color
         self.text_color = text_color
         self.current_color = color
-        self.font = pygame.font.Font(None, 36)
+        self.font = get_font(36)
         self.rect = pygame.Rect(x, y, width, height)
     
     def update(self, mouse_pos):
@@ -40,7 +77,7 @@ class TextBox:
         self.font_size = font_size
         self.color = color
         self.center = center
-        self.font = pygame.font.Font(None, font_size)
+        self.font = get_font(font_size)
     
     def set_text(self, text):
         self.text = text
@@ -82,7 +119,7 @@ def draw_game_hud(screen, level, fire_gems, total_fire, ice_gems, total_ice, cur
     pygame.draw.rect(screen, (30, 30, 30), (0, 0, SCREEN_WIDTH, 50))
     pygame.draw.rect(screen, (60, 60, 60), (0, 0, SCREEN_WIDTH, 50), 2)
     
-    font = pygame.font.Font(None, 28)
+    font = get_font(28)
     
     title = font.render(f"Level {current_level}", True, WHITE)
     screen.blit(title, (SCREEN_WIDTH // 2 - 40, 12))
@@ -99,11 +136,11 @@ def draw_game_hud(screen, level, fire_gems, total_fire, ice_gems, total_ice, cur
     screen.blit(control_text2, (SCREEN_WIDTH - 180, 30))
 
 def draw_character_info(screen):
-    font_large = pygame.font.Font(None, 48)
-    font_medium = pygame.font.Font(None, 32)
-    font_small = pygame.font.Font(None, 24)
+    font_large = get_font(48)
+    font_medium = get_font(32)
+    font_small = get_font(24)
     
-    title = font_large.render("Character Guide", True, YELLOW)
+    title = font_large.render("角色说明", True, YELLOW)
     title_rect = title.get_rect(center=(SCREEN_WIDTH // 2, 80))
     screen.blit(title, title_rect)
     
@@ -114,7 +151,7 @@ def draw_character_info(screen):
     pygame.draw.rect(screen, (40, 40, 40), (fire_x - 80, center_y - 100, 160, 220), border_radius=10)
     pygame.draw.rect(screen, FIRE_COLOR, (fire_x - 80, center_y - 100, 160, 220), 3, border_radius=10)
     
-    fire_title = font_medium.render("Fire Player", True, FIRE_COLOR)
+    fire_title = font_medium.render("火人", True, FIRE_COLOR)
     fire_title_rect = fire_title.get_rect(center=(fire_x, center_y - 70))
     screen.blit(fire_title, fire_title_rect)
     
@@ -122,10 +159,10 @@ def draw_character_info(screen):
     pygame.draw.circle(screen, (255, 150, 0), (fire_x - 8, center_y - 8), 5)
     pygame.draw.circle(screen, (255, 150, 0), (fire_x + 8, center_y - 8), 5)
     
-    controls1 = font_small.render("W - Jump", True, WHITE)
-    controls2 = font_small.render("A - Left", True, WHITE)
-    controls3 = font_small.render("D - Right", True, WHITE)
-    controls4 = font_small.render("S - Crouch", True, WHITE)
+    controls1 = font_small.render("W - 跳跃", True, WHITE)
+    controls2 = font_small.render("A - 向左", True, WHITE)
+    controls3 = font_small.render("D - 向右", True, WHITE)
+    controls4 = font_small.render("S - 下蹲", True, WHITE)
     screen.blit(controls1, (fire_x - 60, center_y + 40))
     screen.blit(controls2, (fire_x - 60, center_y + 62))
     screen.blit(controls3, (fire_x - 60, center_y + 84))
@@ -134,7 +171,7 @@ def draw_character_info(screen):
     pygame.draw.rect(screen, (40, 40, 40), (ice_x - 80, center_y - 100, 160, 220), border_radius=10)
     pygame.draw.rect(screen, ICE_COLOR, (ice_x - 80, center_y - 100, 160, 220), 3, border_radius=10)
     
-    ice_title = font_medium.render("Ice Player", True, ICE_COLOR)
+    ice_title = font_medium.render("冰人", True, ICE_COLOR)
     ice_title_rect = ice_title.get_rect(center=(ice_x, center_y - 70))
     screen.blit(ice_title, ice_title_rect)
     
@@ -142,23 +179,23 @@ def draw_character_info(screen):
     pygame.draw.circle(screen, (150, 220, 255), (ice_x - 8, center_y - 8), 5)
     pygame.draw.circle(screen, (150, 220, 255), (ice_x + 8, center_y - 8), 5)
     
-    controls5 = font_small.render("UP - Jump", True, WHITE)
-    controls6 = font_small.render("LEFT - Left", True, WHITE)
-    controls7 = font_small.render("RIGHT - Right", True, WHITE)
-    controls8 = font_small.render("DOWN - Crouch", True, WHITE)
+    controls5 = font_small.render("上 - 跳跃", True, WHITE)
+    controls6 = font_small.render("左 - 向左", True, WHITE)
+    controls7 = font_small.render("右 - 向右", True, WHITE)
+    controls8 = font_small.render("下 - 下蹲", True, WHITE)
     screen.blit(controls5, (ice_x - 60, center_y + 40))
     screen.blit(controls6, (ice_x - 60, center_y + 62))
     screen.blit(controls7, (ice_x - 60, center_y + 84))
     screen.blit(controls8, (ice_x - 60, center_y + 106))
     
     warning_y = 480
-    warning1 = font_medium.render("Warning!", True, RED)
+    warning1 = font_medium.render("注意!", True, RED)
     warning_rect1 = warning1.get_rect(center=(SCREEN_WIDTH // 2, warning_y))
     screen.blit(warning1, warning_rect1)
     
-    warning2 = font_small.render("Fire Player CANNOT touch WATER!", True, WATER_COLOR)
-    warning3 = font_small.render("Ice Player CANNOT touch LAVA!", True, LAVA_COLOR)
-    warning4 = font_small.render("Both players must reach the exit door to win!", True, YELLOW)
+    warning2 = font_small.render("火人不能碰水!", True, WATER_COLOR)
+    warning3 = font_small.render("冰人不能碰岩浆!", True, LAVA_COLOR)
+    warning4 = font_small.render("两人必须同时到达出口门才能通关!", True, YELLOW)
     warning_rect2 = warning2.get_rect(center=(SCREEN_WIDTH // 2, warning_y + 30))
     warning_rect3 = warning3.get_rect(center=(SCREEN_WIDTH // 2, warning_y + 52))
     warning_rect4 = warning4.get_rect(center=(SCREEN_WIDTH // 2, warning_y + 80))
