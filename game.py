@@ -2,7 +2,7 @@ import pygame
 from config import *
 import assets
 from level import Level
-from ui import Button, TextBox, draw_menu_background, draw_game_hud, draw_character_info
+from ui import Button, TextBox, draw_menu_background, draw_game_hud, draw_character_info, draw_menu_title
 
 class Game:
     def __init__(self):
@@ -25,84 +25,84 @@ class Game:
         self.init_lose_buttons()
     
     def init_menu_buttons(self):
-        button_width = 200
-        button_height = 50
+        button_width = 220
+        button_height = 55
         center_x = SCREEN_WIDTH // 2 - button_width // 2
-        start_y = 250
+        start_y = 260
+        spacing = 75
         
         self.menu_buttons = [
             Button(center_x, start_y, button_width, button_height, 
-                   "Start Game", (50, 150, 50), (80, 180, 80)),
-            Button(center_x, start_y + 80, button_width, button_height, 
-                   "Character Guide", (50, 100, 150), (80, 130, 180)),
-            Button(center_x, start_y + 160, button_width, button_height, 
-                   "Quit", (150, 50, 50), (180, 80, 80)),
+                   "开始游戏", (50, 150, 50), (80, 180, 80), font_size=30),
+            Button(center_x, start_y + spacing, button_width, button_height, 
+                   "角色说明", (50, 100, 150), (80, 130, 180), font_size=30),
+            Button(center_x, start_y + spacing * 2, button_width, button_height, 
+                   "退出游戏", (150, 50, 50), (180, 80, 80), font_size=30),
         ]
-        self.menu_title = TextBox(SCREEN_WIDTH // 2, 100, "Fire and Ice", 72, YELLOW)
-        self.menu_subtitle = TextBox(SCREEN_WIDTH // 2, 150, "森林冰火人", 36, WHITE)
     
     def init_select_buttons(self):
-        button_width = 200
+        button_width = 180
         button_height = 50
-        center_x = SCREEN_WIDTH // 2 - button_width // 2
-        start_y = 520
+        center_x = SCREEN_WIDTH // 2
         
         self.select_buttons = [
-            Button(center_x - 120, start_y, button_width, button_height, 
-                   "Level Select", (50, 150, 50), (80, 180, 80)),
-            Button(center_x + 120, start_y, button_width, button_height, 
-                   "Back", (100, 100, 100), (130, 130, 130)),
+            Button(center_x - 200, 560, button_width, button_height, 
+                   "选择关卡", (50, 150, 50), (80, 180, 80), font_size=26),
+            Button(center_x + 20, 560, button_width, button_height, 
+                   "返回主菜单", (100, 100, 100), (130, 130, 130), font_size=26),
         ]
     
     def init_level_buttons(self):
-        button_width = 150
-        button_height = 60
-        start_y = 300
-        spacing = 200
+        button_width = 160
+        button_height = 70
+        start_y = 320
+        spacing = 220
+        center_x = SCREEN_WIDTH // 2
         
         self.level_buttons = [
-            Button(SCREEN_WIDTH // 2 - button_width // 2 - spacing, start_y, 
-                   button_width, button_height, "Level 1", (50, 150, 50), (80, 180, 80)),
-            Button(SCREEN_WIDTH // 2 - button_width // 2, start_y, 
-                   button_width, button_height, "Level 2", (150, 150, 50), (180, 180, 80)),
-            Button(SCREEN_WIDTH // 2 - button_width // 2 + spacing, start_y, 
-                   button_width, button_height, "Level 3", (150, 50, 50), (180, 80, 80)),
-            Button(SCREEN_WIDTH // 2 - 100, start_y + 120, 
-                   200, 50, "Back", (100, 100, 100), (130, 130, 130)),
+            Button(center_x - button_width // 2 - spacing, start_y, 
+                   button_width, button_height, "第一关", (50, 150, 50), (80, 180, 80), font_size=28),
+            Button(center_x - button_width // 2, start_y, 
+                   button_width, button_height, "第二关", (150, 150, 50), (180, 180, 80), font_size=28),
+            Button(center_x - button_width // 2 + spacing, start_y, 
+                   button_width, button_height, "第三关", (150, 50, 50), (180, 80, 80), font_size=28),
+            Button(center_x - 100, start_y + 100, 
+                   200, 50, "返回主菜单", (100, 100, 100), (130, 130, 130), font_size=26),
         ]
-        self.level_select_title = TextBox(SCREEN_WIDTH // 2, 150, "Select Level", 64, YELLOW)
+        self.level_select_title = TextBox(SCREEN_WIDTH // 2, 120, "选择关卡", 60, YELLOW)
+        self.level_select_subtitle = TextBox(SCREEN_WIDTH // 2, 180, "选择一个关卡开始冒险!", 32, LIGHT_BLUE)
     
     def init_game_buttons(self):
-        self.pause_button = Button(SCREEN_WIDTH - 80, 5, 70, 40, 
-                                    "Pause", (100, 100, 100), (130, 130, 130))
-        self.resume_button = Button(SCREEN_WIDTH // 2 - 100, 200, 200, 50, 
-                                     "Resume", (50, 150, 50), (80, 180, 80))
-        self.restart_button = Button(SCREEN_WIDTH // 2 - 100, 280, 200, 50, 
-                                      "Restart", (150, 150, 50), (180, 180, 80))
-        self.menu_button = Button(SCREEN_WIDTH // 2 - 100, 360, 200, 50, 
-                                   "Main Menu", (100, 100, 100), (130, 130, 130))
+        self.pause_button = Button(SCREEN_WIDTH - 90, 5, 80, 45, 
+                                    "暂停", (100, 100, 100), (130, 130, 130), font_size=22)
+        self.resume_button = Button(SCREEN_WIDTH // 2 - 110, 200, 220, 55, 
+                                     "继续游戏", (50, 150, 50), (80, 180, 80), font_size=28)
+        self.restart_button = Button(SCREEN_WIDTH // 2 - 110, 280, 220, 55, 
+                                      "重新开始", (150, 150, 50), (180, 180, 80), font_size=28)
+        self.menu_button = Button(SCREEN_WIDTH // 2 - 110, 360, 220, 55, 
+                                   "返回主菜单", (100, 100, 100), (130, 130, 130), font_size=28)
         self.is_paused = False
-        self.pause_title = TextBox(SCREEN_WIDTH // 2, 100, "Paused", 64, YELLOW)
+        self.pause_title = TextBox(SCREEN_WIDTH // 2, 100, "游戏暂停", 60, YELLOW)
     
     def init_win_buttons(self):
         self.win_buttons = [
-            Button(SCREEN_WIDTH // 2 - 100, 280, 200, 50, 
-                   "Next Level", (50, 150, 50), (80, 180, 80)),
-            Button(SCREEN_WIDTH // 2 - 100, 360, 200, 50, 
-                   "Main Menu", (100, 100, 100), (130, 130, 130)),
+            Button(SCREEN_WIDTH // 2 - 110, 300, 220, 55, 
+                   "下一关", (50, 150, 50), (80, 180, 80), font_size=28),
+            Button(SCREEN_WIDTH // 2 - 110, 380, 220, 55, 
+                   "返回主菜单", (100, 100, 100), (130, 130, 130), font_size=28),
         ]
-        self.win_title = TextBox(SCREEN_WIDTH // 2, 120, "Level Complete!", 64, GREEN)
-        self.win_subtitle = TextBox(SCREEN_WIDTH // 2, 180, "Great teamwork!", 36, YELLOW)
+        self.win_title = TextBox(SCREEN_WIDTH // 2, 120, "关卡通过!", 60, GREEN)
+        self.win_subtitle = TextBox(SCREEN_WIDTH // 2, 180, "配合得很好!", 36, YELLOW)
     
     def init_lose_buttons(self):
         self.lose_buttons = [
-            Button(SCREEN_WIDTH // 2 - 100, 280, 200, 50, 
-                   "Try Again", (150, 150, 50), (180, 180, 80)),
-            Button(SCREEN_WIDTH // 2 - 100, 360, 200, 50, 
-                   "Main Menu", (100, 100, 100), (130, 130, 130)),
+            Button(SCREEN_WIDTH // 2 - 110, 300, 220, 55, 
+                   "重新尝试", (150, 150, 50), (180, 180, 80), font_size=28),
+            Button(SCREEN_WIDTH // 2 - 110, 380, 220, 55, 
+                   "返回主菜单", (100, 100, 100), (130, 130, 130), font_size=28),
         ]
-        self.lose_title = TextBox(SCREEN_WIDTH // 2, 120, "Game Over!", 64, RED)
-        self.lose_subtitle = TextBox(SCREEN_WIDTH // 2, 180, "Be careful with traps!", 36, YELLOW)
+        self.lose_title = TextBox(SCREEN_WIDTH // 2, 120, "游戏结束!", 60, RED)
+        self.lose_subtitle = TextBox(SCREEN_WIDTH // 2, 180, "小心陷阱!", 36, YELLOW)
     
     def load_level(self, level_num):
         self.current_level = level_num
@@ -231,8 +231,7 @@ class Game:
         
         if self.state == MENU:
             draw_menu_background(self.screen)
-            self.menu_title.draw(self.screen)
-            self.menu_subtitle.draw(self.screen)
+            draw_menu_title(self.screen)
             for button in self.menu_buttons:
                 button.draw(self.screen)
         
@@ -245,6 +244,7 @@ class Game:
         elif self.state == LEVEL_SELECT:
             draw_menu_background(self.screen)
             self.level_select_title.draw(self.screen)
+            self.level_select_subtitle.draw(self.screen)
             for button in self.level_buttons:
                 button.draw(self.screen)
         
@@ -261,7 +261,7 @@ class Game:
             
             if self.is_paused:
                 overlay = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SRCALPHA)
-                overlay.fill((0, 0, 0, 150))
+                overlay.fill((0, 0, 0, 180))
                 self.screen.blit(overlay, (0, 0))
                 self.pause_title.draw(self.screen)
                 self.resume_button.draw(self.screen)
@@ -273,11 +273,18 @@ class Game:
             self.win_title.draw(self.screen)
             self.win_subtitle.draw(self.screen)
             
-            stats = TextBox(SCREEN_WIDTH // 2, 230, 
-                           f"Fire Gems: {self.level.fire_gems_collected}/{self.level.total_fire_gems}  "
-                           f"Ice Gems: {self.level.ice_gems_collected}/{self.level.total_ice_gems}",
-                           32, WHITE)
-            stats.draw(self.screen)
+            stats_rect = pygame.Rect(SCREEN_WIDTH // 2 - 180, 230, 360, 50)
+            pygame.draw.rect(self.screen, (30, 50, 30), stats_rect, border_radius=10)
+            pygame.draw.rect(self.screen, GREEN, stats_rect, 2, border_radius=10)
+            
+            font = TextBox(0, 0, "", 28)
+            fire_text = f"火人宝石: {self.level.fire_gems_collected}/{self.level.total_fire_gems}"
+            ice_text = f"冰人宝石: {self.level.ice_gems_collected}/{self.level.total_ice_gems}"
+            
+            stats1 = TextBox(SCREEN_WIDTH // 2 - 90, 245, fire_text, 26, FIRE_COLOR)
+            stats2 = TextBox(SCREEN_WIDTH // 2 + 90, 245, ice_text, 26, ICE_COLOR)
+            stats1.draw(self.screen)
+            stats2.draw(self.screen)
             
             for button in self.win_buttons:
                 button.draw(self.screen)
